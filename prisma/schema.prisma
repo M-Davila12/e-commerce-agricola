@@ -9,12 +9,14 @@ datasource db {
 }
 
 model Producto {
-  id            Int      @id @default(autoincrement())
-  nombre        String
-  descripcion   String?
-  precio        Float
-  stock         Int
-  imagen        String
-  categoria     String
-  fechaCreacion DateTime @default(now())
+  id           String   @id @default(cuid())
+  nombre       String
+  descripcion  String?
+  precio       Float
+  costo        Float?
+  stock        Int      @default(0)
+  imagen       String?
+  categoria    String?
+  codigoBarras String?  @unique
+  createdAt    DateTime @default(now()) // <--- Usaremos este nombre
 }
