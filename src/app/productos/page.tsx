@@ -23,13 +23,15 @@ export default async function ProductosPage() {
         </header>
         
         {/* Grid Responsivo */}
+        // src/app/productos/page.tsx (Solo el fragmento del map)
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {productos.map((producto) => (
             <ProductoCard 
               key={producto.id}
+              id={producto.id} // <--- NUEVA LÍNEA: Pasamos el ID
               nombre={producto.nombre}
               precio={producto.precio}
-              imagen={producto.imagen}
+              imagen={producto.imagen || ""}
               descripcion={producto.descripcion || ""} 
               stock={producto.stock}                  
             />

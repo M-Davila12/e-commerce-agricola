@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { eliminarProducto } from '@/lib/actions';
 import Link from 'next/link';
+import BotonEliminar from '@/components/BotonEliminar';
 
 export default async function AdminPage() {
   const productos = await prisma.producto.findMany({ orderBy: { createdAt: 'desc' } });
@@ -33,10 +34,18 @@ export default async function AdminPage() {
                 <td className="px-6 py-4 text-emerald-600 font-bold">${p.precio.toFixed(2)}</td>
                 <td className={`px-6 py-4 font-bold ${p.stock < 5 ? 'text-red-500' : 'text-slate-700'}`}>{p.stock} units</td>
                 <td className="px-6 py-4 text-right flex justify-end gap-4">
-                   <button className="text-blue-600 hover:underline">Editar</button>
-                   <form action={eliminarProducto.bind(null, p.id)}>
-                     <button className="text-red-500 hover:text-red-700 font-medium">Eliminar</button>
-                   </form>
+                   <Link 
+    href={`/admin/productos/${p.id}/editar`} 
+    className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer"
+    title="Editar producto"
+  >
+    {/* Ícono de Lápiz (SVG) */}
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.89 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.89l12.683-12.683z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 7.125L16.862 4.487" />
+    </svg>
+  </Link>
+                   <BotonEliminar id={p.id} nombre={p.nombre} />
                 </td>
               </tr>
             ))}

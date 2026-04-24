@@ -1,5 +1,6 @@
 import Navbar from '@/app/components/Navbar';
-import { MessageSquare, ShieldCheck, Zap, Leaf, Sprout } from 'lucide-react';
+// Agregamos Facebook, Instagram y Twitter a las importaciones
+import { MessageSquare, ShieldCheck, Zap, Leaf, Sprout, Facebook, Instagram, Twitter } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -52,10 +53,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
+      {/* FOOTER ACTUALIZADO */}
       <footer className="bg-emerald-950 text-emerald-400 py-16 px-8 text-center border-t-8 border-yellow-400">
-        <div className="max-w-4xl mx-auto">
-          <Sprout className="mx-auto mb-6 opacity-40" size={40} />
+        <div className="max-w-4xl mx-auto flex flex-col items-center">
+          <Sprout className="mb-6 opacity-40" size={40} />
+          
+          {/* Contenedor de Redes Sociales */}
+          <div className="flex gap-8 mb-10 text-emerald-400/70">
+            <Facebook className="hover:text-emerald-300 cursor-pointer transition-all hover:scale-125" size={28} />
+            <Instagram className="hover:text-emerald-300 cursor-pointer transition-all hover:scale-125" size={28} />
+            <Twitter className="hover:text-emerald-300 cursor-pointer transition-all hover:scale-125" size={28} />
+          </div>
+
           <p className="text-white font-bold text-lg mb-2 italic">Proyecto: Desarrollo y Gestión de Software</p>
           <p className="opacity-60 text-sm tracking-widest uppercase">Universidad de Software • 2026</p>
         </div>
@@ -64,7 +73,6 @@ export default function Home() {
   );
 }
 
-// Sub-componente interno para limpieza
 function FeatureCard({ Icon, title, desc, iconColor = "text-emerald-600" }: any) {
   return (
     <div className="bg-white p-10 rounded-[2rem] shadow-xl shadow-emerald-900/5 border border-emerald-50 hover:border-emerald-200 transition-colors group">
